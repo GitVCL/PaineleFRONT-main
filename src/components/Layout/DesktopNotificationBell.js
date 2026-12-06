@@ -19,7 +19,7 @@ export const DesktopNotificationBell = () => {
 
   useEffect(() => {
     // Só buscar notificações se o usuário estiver logado
-    if (usuario && usuario.token) {
+    if (usuario && usuario.id) {
       // Buscar notificações do dashboard ao carregar o componente
       buscarNotificacoes();
       
@@ -28,7 +28,7 @@ export const DesktopNotificationBell = () => {
         buscarNotificacoesFuncionario();
       }
     }
-  }, [usuario?.tipo, usuario?.token]);
+  }, [usuario?.tipo, usuario?.id]);
 
   useEffect(() => {
     // Contar notificações não lidas do contexto + notificações detalhadas do dashboard + notificações de funcionário
@@ -97,7 +97,7 @@ export const DesktopNotificationBell = () => {
 
   // Abrir modal e buscar notificações
   const handleNotificationClick = () => {
-    if (!isModalOpen && usuario && usuario.token) {
+    if (!isModalOpen && usuario && usuario.id) {
       buscarNotificacoes();
       if (usuario?.tipo === 'FUNCIONARIO') {
         buscarNotificacoesFuncionario();

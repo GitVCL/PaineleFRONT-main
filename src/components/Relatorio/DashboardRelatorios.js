@@ -49,17 +49,6 @@ const axiosAuth = axios.create({
   withCredentials: true,
 });
 
-axiosAuth.interceptors.request.use((config) => {
-  const usuario = localStorage.getItem('usuario');
-  if (usuario) {
-    const userData = JSON.parse(usuario);
-    if (userData.token) {
-      config.headers.Authorization = `Bearer ${userData.token}`;
-    }
-  }
-  return config;
-});
-
 // =======================
 // Componente de relatórios
 // =======================

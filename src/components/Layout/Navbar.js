@@ -117,20 +117,19 @@ const navCategoriesAdmin = [
 // Configuração para usuários COLABORADOR
 const navCategoriesColaborador = [
   {
-    name: "INÍCIO",
-    icon: <Home size={20} />,
+    name: "CARTEIRA",
+    icon: <User size={20} />,
     isCategory: true,
     items: [
-      { name: "Dashboard", to: "/home", icon: <BarChart3 size={18} /> },
+      { name: "Carteira", to: "/colaborador", icon: <User size={18} /> },
     ]
   },
   {
-    name: "COLABORADORES",
-    icon: <Users size={20} />,
+    name: "FINANCEIRO",
+    icon: <Wallet size={20} />,
     isCategory: true,
     items: [
-      { name: "Clientes", to: "/clientes", icon: <User size={18} /> },
-      { name: "Saque", to: "/saque", icon: <Wallet size={18} /> },
+      { name: "Financeiro", to: "/colaborador/financeiro", icon: <Wallet size={18} /> },
     ]
   },
   {
@@ -244,6 +243,10 @@ export const Navbar = () => {
 
     if (usuario?.tipo === 'FUNCIONARIO') {
       return getNavCategoriesForFuncionario(usuario.permissoes);
+    }
+
+    if (usuario?.tipo === 'COLABORADOR') {
+      return navCategoriesColaborador;
     }
     
     // Padrão para PRINCIPAL (antigo admin)

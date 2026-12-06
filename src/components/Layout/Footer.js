@@ -63,8 +63,8 @@ export const Footer = () => {
   // Se for colaborador, mostrar apenas links específicos para colaboradores
   if (tipoUsuario === 'COLABORADOR') {
     const colaboradorLinks = [
-      { to: "/clientes", icon: <Users size={20} />, label: "Clientes" },
-      { to: "/saque", icon: <Wallet size={20} />, label: "Saque" },
+      { to: "/colaborador", icon: <Users size={20} />, label: "Carteira" },
+      { to: "/colaborador/financeiro", icon: <Wallet size={20} />, label: "Financeiro" },
       { to: "/", icon: <LogOut size={20} />, label: "Sair" }
     ];
     

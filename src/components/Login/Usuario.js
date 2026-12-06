@@ -25,13 +25,17 @@ export const Usuario = () => {
       const response = await api.post(loginEndpoint, { email, senha }, { withCredentials: true });
 
       if (response.data.usuario) {
-        // ✅ Salvar dados do usuário com token usando helper seguro
-        const dadosUsuario = {
-          ...response.data.usuario,
-          token: response.data.token
-        };
+        // ✅ Salvar dados do usuário (sem token: a sessão vive em cookie HttpOnly)
+        const dadosUsuario = response.data.usuario;
         setUsuario(dadosUsuario);
-        
+
+        // Senha provisória: manda direto para a tela de troca de senha
+        // (padrão DVON). O backend só libera as rotas de negócio depois da troca.
+        if (dadosUsuario.mustChangePassword) {
+          navigate('/trocarsenha');
+          return;
+        }
+
         // Verificar se é funcionário e redirecionar baseado nas permissões
         
         if (dadosUsuario.tipo === 'FUNCIONARIO') {
@@ -63,8 +67,8 @@ export const Usuario = () => {
             navigate('/home');
           }
         } else if (dadosUsuario.tipo === 'COLABORADOR') {
-          // Usuário colaborador vai para home (dashboard) com acesso limitado
-          navigate('/home');
+          // Colaborador (revenda) entra direto na sua área dedicada
+          navigate('/colaborador');
         } else if (dadosUsuario.tipo === 'ADMIN') {
           // Administrador vai para home (dashboard) com acesso completo
           navigate('/home');

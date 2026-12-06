@@ -23,13 +23,6 @@ const ConsoleLogMaster = () => {
         return;
       }
 
-      const usuario = JSON.parse(usuarioStr);
-      if (!usuario.token) {
-        console.error('❌ Token não encontrado nos dados do usuário');
-        setLoading(false);
-        return;
-      }
-
       // Buscar perfil do usuário para fallback de nome
       console.log('👤 Buscando perfil do usuário...');
       const usuariosResponse = await api.get('/api/user/perfil');
