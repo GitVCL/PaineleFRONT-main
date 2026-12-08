@@ -25,7 +25,7 @@ const RegistroUsuarios = () => {
 
   // ✅ Verificar tipo do usuário atual
   const usuarioAtual = getUsuario();
-  const isPrincipal = usuarioAtual?.tipo === 'PRINCIPAL';
+  const isPrincipal = usuarioAtual?.tipo === 'USUARIO';
 
   useEffect(() => {
     carregarUsuarios();

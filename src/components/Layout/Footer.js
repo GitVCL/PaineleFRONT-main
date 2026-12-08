@@ -26,7 +26,7 @@ const permissionToFooterMap = {
 
 export const Footer = () => {
   const usuario = getUsuario();
-  const tipoUsuario = usuario?.tipo || 'PRINCIPAL';
+  const tipoUsuario = usuario?.tipo || 'USUARIO';
   const { isLightMode } = useLightMode();
   const { isAnyModalOpen } = useModal();
   
@@ -45,6 +45,33 @@ export const Footer = () => {
   // - Modo Light DESATIVADO: não mostrar footer (usamos a navbar lateral)
   if (!isLightMode) {
     return null;
+  }
+
+  // Colaborador (revenda): apenas Carteira e Clientes.
+  if (tipoUsuario === 'COLABORADOR') {
+    const colaboradorLinks = [
+      { to: "/colaborador/carteira", icon: <Wallet size={20} />, label: "Carteira" },
+      { to: "/colaborador/clientes", icon: <Users size={20} />, label: "Clientes" },
+      { to: "/", icon: <LogOut size={20} />, label: "Sair" },
+    ];
+
+    return (
+      <footer className="fixed bottom-0 left-0 w-full bg-[#1e1b4b] shadow-inner border-t z-50 hidden md:block print:hidden">
+        <nav className="flex justify-center items-center h-16 gap-4">
+          {colaboradorLinks.map((link) => (
+            <Link
+              key={link.to}
+              to={link.to}
+              className="flex flex-col items-center text-sm text-white hover:text-primary transition"
+              onClick={link.label === "Sair" ? handleLogout : undefined}
+            >
+              {link.icon}
+              <span className="text-xs mt-1">{link.label}</span>
+            </Link>
+          ))}
+        </nav>
+      </footer>
+    );
   }
 
   return (

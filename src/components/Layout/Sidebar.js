@@ -132,7 +132,7 @@ const Sidebar = () => {
                 <p className={`text-sm ${
                   isLightMode ? 'text-white' : 'text-white'
                 }`}>
-                  {usuario.tipo === 'PRINCIPAL' ? 'Proprietário' : 
+                  {usuario.tipo === 'USUARIO' ? 'Proprietário' : 
                    usuario.tipo === 'FUNCIONARIO' ? 'Funcionário' : 
                    usuario.tipo === 'ADMIN' ? 'Administrador' :
                    usuario.tipo === 'COLABORADOR' ? 'Colaborador' :

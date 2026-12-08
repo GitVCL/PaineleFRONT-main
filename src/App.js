@@ -18,7 +18,11 @@ import { EsqueceuSenha } from "./components/Login/EsqueceuSenha";
 import { ResetSenha } from "./components/Login/Resetsenha";
 import { TrocarSenha } from "./components/Login/TrocarSenha";
 import { ColaboradorCarteira } from "./pages/ColaboradorCarteira";
-import { ColaboradorFinanceiro } from "./pages/ColaboradorFinanceiro";
+import { ColaboradorClientes } from "./pages/ColaboradorClientes";
+import { AdminPainel } from "./pages/AdminPainel";
+import { AdminColaboradoresPage } from "./pages/AdminColaboradoresPage";
+import { AdminSaquesPage } from "./pages/AdminSaquesPage";
+import { AdminRenovacoesPage } from "./pages/AdminRenovacoesPage";
 
 import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
@@ -83,55 +87,87 @@ function App() {
               
               {/* Rotas protegidas com controle de planos */}
             <Route path="home" element={
-              <PlanProtectedRoute allowedRoles={['PRINCIPAL', 'FUNCIONARIO', 'COLABORADOR', 'ADMIN']}>
+              <PlanProtectedRoute allowedRoles={['USUARIO', 'FUNCIONARIO']}>
                 <Home />
               </PlanProtectedRoute>
             } />
+            {/* Área do colaborador: apenas Carteira (saldo + saque) e Clientes */}
             <Route path="colaborador" element={
+              <PlanProtectedRoute allowedRoles={['COLABORADOR']}>
+                <Navigate to="/colaborador/carteira" replace />
+              </PlanProtectedRoute>
+            } />
+            <Route path="colaborador/carteira" element={
               <PlanProtectedRoute allowedRoles={['COLABORADOR']}>
                 <ColaboradorCarteira />
               </PlanProtectedRoute>
             } />
+            <Route path="colaborador/clientes" element={
+              <PlanProtectedRoute allowedRoles={['COLABORADOR']}>
+                <ColaboradorClientes />
+              </PlanProtectedRoute>
+            } />
             <Route path="colaborador/financeiro" element={
               <PlanProtectedRoute allowedRoles={['COLABORADOR']}>
-                <ColaboradorFinanceiro />
+                <Navigate to="/colaborador/carteira" replace />
+              </PlanProtectedRoute>
+            } />
+            {/* Área do administrador: páginas separadas */}
+            <Route path="admin" element={
+              <PlanProtectedRoute allowedRoles={['ADMIN']}>
+                <AdminPainel />
+              </PlanProtectedRoute>
+            } />
+            <Route path="admin/colaboradores" element={
+              <PlanProtectedRoute allowedRoles={['ADMIN']}>
+                <AdminColaboradoresPage />
+              </PlanProtectedRoute>
+            } />
+            <Route path="admin/saques" element={
+              <PlanProtectedRoute allowedRoles={['ADMIN']}>
+                <AdminSaquesPage />
+              </PlanProtectedRoute>
+            } />
+            <Route path="admin/renovacoes" element={
+              <PlanProtectedRoute allowedRoles={['ADMIN']}>
+                <AdminRenovacoesPage />
               </PlanProtectedRoute>
             } />
             <Route path="products" element={
-              <PlanProtectedRoute allowedRoles={['PRINCIPAL', 'FUNCIONARIO']}>
+              <PlanProtectedRoute allowedRoles={['USUARIO', 'FUNCIONARIO']}>
                 <PermissionProtectedRoute requiredPermissions={['produtos']}>
                   <Products />
                 </PermissionProtectedRoute>
               </PlanProtectedRoute>
             } />
             <Route path="addbarcode" element={
-              <PlanProtectedRoute allowedRoles={['PRINCIPAL', 'FUNCIONARIO']}>
+              <PlanProtectedRoute allowedRoles={['USUARIO', 'FUNCIONARIO']}>
                 <PermissionProtectedRoute requiredPermissions={['produtos']}>
                   <AddBarcode />
                 </PermissionProtectedRoute>
               </PlanProtectedRoute>
             } />
             <Route path="despesas" element={
-              <PlanProtectedRoute allowedRoles={['PRINCIPAL', 'FUNCIONARIO']}>
+              <PlanProtectedRoute allowedRoles={['USUARIO', 'FUNCIONARIO']}>
                 <PermissionProtectedRoute requiredPermissions={['despesas']}>
                   <Despesas />
                 </PermissionProtectedRoute>
               </PlanProtectedRoute>
             } />
             <Route path="relatorio" element={
-              <PlanProtectedRoute allowedRoles={['PRINCIPAL', 'FUNCIONARIO']}>
+              <PlanProtectedRoute allowedRoles={['USUARIO', 'FUNCIONARIO']}>
                 <PermissionProtectedRoute requiredPermissions={['relatorios']}>
                   <Relatorio />
                 </PermissionProtectedRoute>
               </PlanProtectedRoute>
             } />
             <Route path="funcionarios" element={
-              <PlanProtectedRoute allowedRoles={['PRINCIPAL', 'FUNCIONARIO']} requiresFuncionarios={true}>
+              <PlanProtectedRoute allowedRoles={['USUARIO', 'FUNCIONARIO']} requiresFuncionarios={true}>
                 <Usuarios />
               </PlanProtectedRoute>
             } />
             <Route path="assinatura" element={
-              <PlanProtectedRoute allowedRoles={['PRINCIPAL', 'FUNCIONARIO', 'COLABORADOR', 'ADMIN']} allowExpiredForAssinatura={true}>
+              <PlanProtectedRoute allowedRoles={['USUARIO', 'FUNCIONARIO', 'COLABORADOR', 'ADMIN']} allowExpiredForAssinatura={true}>
                 <Assinatura />
               </PlanProtectedRoute>
             } />
@@ -139,7 +175,7 @@ function App() {
             
             {/* Rota acessível para ambos os tipos */}
             <Route path="selling" element={
-              <PlanProtectedRoute allowedRoles={['PRINCIPAL', 'FUNCIONARIO']}>
+              <PlanProtectedRoute allowedRoles={['USUARIO', 'FUNCIONARIO']}>
                 <PermissionProtectedRoute requiredPermissions={['vendas']}>
                   <Selling />
                 </PermissionProtectedRoute>

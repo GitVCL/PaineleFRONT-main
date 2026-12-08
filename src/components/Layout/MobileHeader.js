@@ -131,6 +131,7 @@ export const MobileHeader = () => {
             <p className="text-gray-400 text-xs">
               {usuario?.tipo === 'FUNCIONARIO' ? 'Funcionário' : 
                usuario?.tipo === 'COLABORADOR' ? 'Colaborador' : 
+               usuario?.tipo === 'ADMIN' ? 'Administrador' :
                'Principal'}
             </p>
           </div>

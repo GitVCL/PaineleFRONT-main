@@ -1,5 +1,7 @@
+import { useEffect, useState } from 'react';
 import { Navigate, useLocation } from 'react-router-dom';
-import { getUsuario } from '../../utils/usuario';
+import api from '../../services/api';
+import { getUsuario, setUsuario } from '../../utils/usuario';
 
 // Situações de assinatura que representam bloqueio total (tela de renovação).
 const SITUACOES_BLOQUEIO = ['inativa', 'bloqueado', 'expirada', 'bloqueada'];
@@ -23,20 +25,54 @@ const assinaturaBloqueada = (usuario) => {
   return false;
 };
 
+// Início padrão de cada perfil, usado quando ele tenta acessar uma rota de
+// outro papel (ex.: colaborador tentando ver a home de usuário).
+const homeDoPerfil = (tipo) => {
+  if (tipo === 'ADMIN') return '/admin';
+  if (tipo === 'COLABORADOR') return '/colaborador/carteira';
+  return '/home';
+};
+
 /**
  * Protege rotas autenticadas considerando o plano/assinatura do usuário.
+ * - Papel não permitido -> redireciona para o início do próprio perfil.
  * - Assinatura expirada/cancelada -> redireciona para a tela de renovação.
  * - `requiresFuncionarios` (ex.: página de funcionários) exige plano que libere
  *   múltiplos funcionários (PRO não libera).
  */
 const PlanProtectedRoute = ({
   children,
-  allowedRoles = ['PRINCIPAL', 'FUNCIONARIO'],
+  allowedRoles = ['USUARIO', 'FUNCIONARIO'],
   requiresFuncionarios = false,
   allowExpiredForAssinatura = false
 }) => {
-  const usuario = getUsuario();
   const location = useLocation();
+  const [usuario, setUsuarioState] = useState(getUsuario);
+  const [revalidando, setRevalidando] = useState(false);
+
+  const precisaRevalidar = !allowExpiredForAssinatura && assinaturaBloqueada(usuario);
+
+  // O localStorage pode estar desatualizado: ele é gravado no login e pode não
+  // refletir um plano/trial concedido depois (ex.: conta criada pelo colaborador
+  // com os 30 dias grátis, ou uma renovação aprovada pelo admin). Antes de
+  // prender o usuário na tela de assinatura, confirma o estado real com o
+  // servidor (`/me`). Só redireciona se o servidor também indicar bloqueio.
+  useEffect(() => {
+    if (!precisaRevalidar) return undefined;
+
+    let ativo = true;
+    setRevalidando(true);
+    api.get('/api/auth/me')
+      .then(({ data }) => {
+        if (!ativo || !data?.usuario) return;
+        setUsuario(data.usuario);
+        setUsuarioState(data.usuario);
+      })
+      .catch(() => {})
+      .finally(() => { if (ativo) setRevalidando(false); });
+
+    return () => { ativo = false; };
+  }, [precisaRevalidar]);
 
   // Se não há usuário logado, redireciona para página inicial
   if (!usuario || !usuario.id) {
@@ -50,9 +86,18 @@ const PlanProtectedRoute = ({
     return <Navigate to='/trocarsenha' replace />;
   }
 
+  // Papel não autorizado: cada tipo de conta só acessa a própria área.
+  const tipo = usuario.tipo || 'USUARIO';
+  if (Array.isArray(allowedRoles) && allowedRoles.length > 0 && !allowedRoles.includes(tipo)) {
+    return <Navigate to={homeDoPerfil(tipo)} replace />;
+  }
+
   // Bloqueio total por assinatura expirada/cancelada -> tela de renovação.
   // A própria tela /assinatura é liberada via `allowExpiredForAssinatura`.
-  if (!allowExpiredForAssinatura && assinaturaBloqueada(usuario)) {
+  if (precisaRevalidar) {
+    // Enquanto confirma com o servidor, não renderiza nada (evita o falso
+    // redirecionamento antes da resposta de /me chegar).
+    if (revalidando) return null;
     return <Navigate to='/assinatura' replace state={{ from: location.pathname }} />;
   }
 

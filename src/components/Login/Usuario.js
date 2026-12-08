@@ -70,8 +70,8 @@ export const Usuario = () => {
           // Colaborador (revenda) entra direto na sua área dedicada
           navigate('/colaborador');
         } else if (dadosUsuario.tipo === 'ADMIN') {
-          // Administrador vai para home (dashboard) com acesso completo
-          navigate('/home');
+          // Administrador entra direto no painel administrativo
+          navigate('/admin');
         } else {
           // Usuário principal vai para home
           navigate('/home');
@@ -142,9 +142,6 @@ export const Usuario = () => {
         <div className="text-center space-y-2">
           <Link to="/esqueceusenha" className="text-purple-300 hover:underline text-sm block">
             Esqueceu a senha?
-          </Link>
-          <Link to="/cadastro" className="text-green-300 hover:underline text-sm block">
-            Registre-se
           </Link>
         </div>
       </form>

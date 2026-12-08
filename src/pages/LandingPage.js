@@ -32,15 +32,9 @@ export const LandingPage = () => {
             <div className="flex items-center gap-4">
               <Link 
                 to="/login" 
-                className="text-gray-300 hover:text-white font-medium transition-colors"
-              >
-                Login
-              </Link>
-              <Link 
-                to="/cadastro" 
                 className="px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition-colors font-medium shadow-lg shadow-purple-600/20"
               >
-                Registrar Grátis
+                Login
               </Link>
             </div>
           </div>
@@ -63,21 +57,21 @@ export const LandingPage = () => {
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-purple-400 opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-purple-500"></span>
               </span>
-              Software 100% Gratuito e Open Source
+              Plataforma completa de gestão para o seu negócio
             </div>
             <h1 className="text-5xl md:text-6xl font-extrabold tracking-tight text-white mb-6">
-              Gestão completa para o seu negócio, <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-600">sem custos.</span>
+              Gestão completa para o seu negócio, <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-600">em um só lugar.</span>
             </h1>
             <p className="text-xl text-gray-400 mb-8 leading-relaxed">
-              O Painele nasceu como um projeto de estudos e evoluiu para uma ferramenta poderosa. 
+              O Painele é uma ferramenta poderosa para empreendedores.
               Controle vendas, estoque, despesas e equipe em um só lugar.
             </p>
             <div className="flex flex-col sm:flex-row justify-center gap-4">
               <Link 
-                to="/cadastro" 
+                to="/login" 
                 className="inline-flex items-center justify-center px-8 py-4 text-lg font-bold text-white bg-purple-600 rounded-xl hover:bg-purple-700 transition-all transform hover:scale-105 shadow-xl shadow-purple-600/20"
               >
-                Começar Agora
+                Entrar
                 <ArrowRight className="ml-2 w-5 h-5" />
               </Link>
               <a 
@@ -100,11 +94,12 @@ export const LandingPage = () => {
       {/* About Section */}
       <div id="sobre" className="py-20 bg-slate-900 border-y border-white/5">
         <div className="max-w-4xl mx-auto px-4 text-center">
-          <h2 className="text-3xl font-bold mb-6 text-white">Sobre o Projeto</h2>
+          <h2 className="text-3xl font-bold mb-6 text-white">Sobre o Painele</h2>
           <p className="text-lg text-gray-400 leading-relaxed">
-            O Painele foi desenvolvido inicialmente como um software de estudos para aprimoramento técnico. 
-            Devido à sua robustez e utilidade prática, decidimos disponibilizá-lo gratuitamente para a comunidade. 
-            Não há fins comerciais, assinaturas escondidas ou limitações de recursos. É uma ferramenta feita de desenvolvedor para empreendedor.
+            O Painele é um sistema de gestão empresarial desenvolvido para simplificar o dia a dia
+            de pequenos e médios negócios. Reúne, em uma única plataforma, ponto de venda,
+            controle de estoque, despesas, relatórios e gestão de equipe — com planos que se
+            adaptam ao tamanho da sua operação.
           </p>
         </div>
       </div>
@@ -227,13 +222,13 @@ export const LandingPage = () => {
         <div className="max-w-4xl mx-auto px-4 text-center text-white relative z-10">
           <h2 className="text-4xl font-bold mb-6">Pronto para organizar seu negócio?</h2>
           <p className="text-xl text-purple-100 mb-8">
-            Junte-se a centenas de usuários que já utilizam o Painele gratuitamente.
+            Junte-se aos negócios que já usam o Painele para crescer.
           </p>
           <Link 
-            to="/cadastro" 
+            to="/login" 
             className="inline-flex items-center justify-center px-8 py-4 text-lg font-bold text-purple-900 bg-white rounded-xl hover:bg-gray-100 transition-all shadow-lg"
           >
-            Criar Conta Grátis
+            Entrar
             <ArrowRight className="ml-2 w-5 h-5" />
           </Link>
         </div>
@@ -249,7 +244,7 @@ export const LandingPage = () => {
                 <span className="text-xl font-bold text-white">Painele</span>
               </div>
               <p className="max-w-xs text-gray-500">
-                Sistema de gestão empresarial simplificado, gratuito e open source. Desenvolvido para ajudar pequenos negócios a crescerem.
+                Sistema de gestão empresarial completo. Vendas, estoque, despesas, relatórios e equipe em um só lugar.
               </p>
             </div>
             
@@ -258,7 +253,6 @@ export const LandingPage = () => {
               <ul className="space-y-2">
                 <li><a href="#recursos" className="hover:text-white transition-colors">Recursos</a></li>
                 <li><Link to="/login" className="hover:text-white transition-colors">Login</Link></li>
-                <li><Link to="/cadastro" className="hover:text-white transition-colors">Cadastro</Link></li>
               </ul>
             </div>
             
@@ -271,7 +265,7 @@ export const LandingPage = () => {
             </div>
           </div>
           <div className="border-t border-white/10 mt-12 pt-8 text-center text-sm text-gray-600">
-            <p>&copy; {new Date().getFullYear()} Painele. Projeto educacional open source.</p>
+            <p>&copy; {new Date().getFullYear()} Painele. Todos os direitos reservados.</p>
             <p className="mt-2 font-medium text-purple-400">Made by vasconcelosdev</p>
           </div>
         </div>

@@ -18,10 +18,11 @@ export const LightModeFooter = () => {
   if (!isMobileOrTablet) return null;
 
   const usuario = getUsuario();
-  const tipoUsuario = usuario?.tipo || 'PRINCIPAL';
+  const tipoUsuario = usuario?.tipo || 'USUARIO';
   const permissoes = usuario?.permissoes || [];
 
-  const handleDashboardClick = () => navigate('/home');
+  const handleDashboardClick = () =>
+    navigate(tipoUsuario === 'COLABORADOR' ? '/colaborador/carteira' : '/home');
   const handleLogout = () => {
     localStorage.removeItem('usuario');
     localStorage.removeItem('token');
@@ -47,8 +48,8 @@ export const LightModeFooter = () => {
 
     if (tipoUsuario === 'COLABORADOR') {
       return [
-        { to: "/colaborador", icon: <Users size={20} />, label: "Carteira" },
-        { to: "/colaborador/financeiro", icon: <Wallet size={20} />, label: "Financeiro" },
+        { to: "/colaborador/carteira", icon: <Wallet size={20} />, label: "Carteira" },
+        { to: "/colaborador/clientes", icon: <Users size={20} />, label: "Clientes" },
         { to: "/", icon: <LogOut size={20} />, label: "Sair" },
       ];
     }
@@ -74,7 +75,9 @@ export const LightModeFooter = () => {
         <div className="flex justify-center items-center max-w-7xl mx-auto">
           <button onClick={handleDashboardClick} className="flex items-center gap-2 text-white hover:text-purple-300 transition-colors duration-200 p-3 rounded-lg hover:bg-white/10">
             <Home size={20} />
-            <span className="text-sm font-medium">Dashboard</span>
+            <span className="text-sm font-medium">
+              {tipoUsuario === 'COLABORADOR' ? 'Carteira' : 'Dashboard'}
+            </span>
           </button>
         </div>
       </div>

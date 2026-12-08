@@ -7,6 +7,7 @@ import { Navbar } from "../components/Layout/Navbar";
 import { MobileHeader } from "../components/Layout/MobileHeader";
 import PageShell from "../components/Layout/PageShell";
 import HomeButton from "../components/HomeButton";
+import { setUsuario } from "../utils/usuario";
 
 const formatarPreco = (valor) => {
   const numero = Number(valor);
@@ -33,6 +34,11 @@ export const Assinatura = () => {
   const [processando, setProcessando] = useState(false);
   const [checkout, setCheckout] = useState(null);
 
+  // Fluxo manual via Pix: o usuário solicita o plano, paga na chave Pix e o
+  // administrador aprova a liberação.
+  const [solicitacao, setSolicitacao] = useState(null);
+  const [enviandoSolicitacao, setEnviandoSolicitacao] = useState(false);
+
   const situacao = status?.situacao || "ATIVA";
   const bloqueada = situacao !== "ATIVA";
 
@@ -41,16 +47,22 @@ export const Assinatura = () => {
     [gateways, provider]
   );
 
+  // Só exibimos a seção de gateways automáticos se algum estiver configurado.
+  // Enquanto isso, o pagamento acontece pelo fluxo manual via Pix.
+  const algumGatewayConfigurado = gateways.some((g) => g.configurado);
+
   const carregarTudo = async () => {
     try {
-      const [resPlanos, resStatus, resGateways] = await Promise.all([
+      const [resPlanos, resStatus, resGateways, resSolicitacao] = await Promise.all([
         api.get("/api/assinaturas/planos"),
         api.get("/api/assinaturas/status"),
         api.get("/api/assinaturas/gateways"),
+        api.get("/api/assinaturas/minha-solicitacao"),
       ]);
       setPlanos(resPlanos.data?.planos || []);
       setStatus(resStatus.data?.assinatura || null);
       setGateways(resGateways.data?.gateways || []);
+      setSolicitacao(resSolicitacao.data?.renovacao || null);
     } catch (error) {
       const mensagem = error.response?.data?.message || "Não foi possível carregar os dados da assinatura.";
       toast.error(mensagem);
@@ -113,6 +125,31 @@ export const Assinatura = () => {
     if (!checkout?.brCode) return;
     navigator.clipboard.writeText(checkout.brCode);
     toast.success("Código copiado!");
+  };
+
+  const solicitarPix = async () => {
+    if (!planoSelecionado) return;
+    setEnviandoSolicitacao(true);
+    try {
+      const res = await api.post("/api/assinaturas/solicitar", { planoId: planoSelecionado });
+      setSolicitacao(res.data?.renovacao || null);
+      // O backend libera uma janela temporária de acesso enquanto o admin
+      // confere o Pix. Atualiza a sessão para refletir o novo status.
+      const { data } = await api.get("/api/auth/me");
+      if (data?.usuario) setUsuario(data.usuario);
+      await carregarStatus();
+      toast.success("Solicitação enviada! Pague o Pix e aguarde a aprovação do administrador.");
+    } catch (error) {
+      toast.error(error.response?.data?.message || "Não foi possível enviar a solicitação.");
+    } finally {
+      setEnviandoSolicitacao(false);
+    }
+  };
+
+  const copiarChavePix = () => {
+    if (!solicitacao?.chavePix) return;
+    navigator.clipboard.writeText(solicitacao.chavePix);
+    toast.success("Chave Pix copiada!");
   };
 
   const rotuloSituacao = {
@@ -243,6 +280,91 @@ export const Assinatura = () => {
             )}
 
             {planoSelecionado && (
+              <section className="rounded-2xl border border-emerald-400/30 bg-emerald-500/5 p-4 sm:p-6 space-y-4">
+                <h3 className="text-lg font-semibold flex items-center gap-2">
+                  <QrCode className="text-emerald-300" /> Pagamento via Pix
+                </h3>
+                <p className="text-sm text-gray-200">
+                  Envie a solicitação do plano, pague via Pix na chave abaixo e aguarde a aprovação do administrador.
+                </p>
+
+                {solicitacao && solicitacao.status === "PENDENTE" ? (
+                  <div className="space-y-3">
+                    <div className="flex items-center gap-2 text-amber-200">
+                      <Loader2 className="animate-spin" size={16} />
+                      <span>Aguardando aprovação do administrador.</span>
+                    </div>
+
+                    <div className="flex flex-col items-center gap-2">
+                      <p className="text-sm text-gray-200">
+                        Escaneie o QR Code abaixo para pagar via Pix:
+                      </p>
+                      <img
+                        src="/qrcodeassinatura.jpg"
+                        alt="QR Code Pix para pagamento da assinatura"
+                        className="h-52 w-52 rounded-lg bg-white object-contain p-2"
+                      />
+                    </div>
+
+                    {solicitacao.chavePix ? (
+                      <div className="space-y-2">
+                        <p className="text-sm text-gray-200">Chave Pix:</p>
+                        <div className="flex items-center gap-2">
+                          <code className="flex-1 break-all rounded-lg bg-black/30 p-3 text-xs">
+                            {solicitacao.chavePix}
+                          </code>
+                          <button
+                            type="button"
+                            onClick={copiarChavePix}
+                            className="rounded-lg border border-white/10 p-2 hover:bg-white/10"
+                            aria-label="Copiar chave Pix"
+                          >
+                            <Copy size={18} />
+                          </button>
+                        </div>
+                        <p className="text-sm text-gray-200">
+                          Valor:{" "}
+                          <span className="font-semibold text-purple-200">
+                            {formatarPreco(solicitacao.valor)}
+                          </span>
+                        </p>
+                      </div>
+                    ) : (
+                      <p className="text-sm text-amber-100/90">
+                        A chave Pix ainda não foi configurada. Fale com o suporte para concluir o pagamento.
+                      </p>
+                    )}
+                    <button
+                      type="button"
+                      onClick={carregarStatus}
+                      className="inline-flex items-center gap-2 rounded-lg border border-white/10 px-4 py-2 text-sm hover:bg-white/10"
+                    >
+                      <RefreshCw size={16} /> Atualizar status
+                    </button>
+                  </div>
+                ) : (
+                  <div className="space-y-3">
+                    {solicitacao && solicitacao.status === "REJEITADA" && (
+                      <p className="text-sm text-red-200">
+                        Sua última solicitação foi rejeitada
+                        {solicitacao.motivoRejeicao ? `: ${solicitacao.motivoRejeicao}` : "."}
+                      </p>
+                    )}
+                    <button
+                      type="button"
+                      onClick={solicitarPix}
+                      disabled={enviandoSolicitacao}
+                      className="inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-emerald-600 to-emerald-400 px-5 py-3 font-semibold text-white transition hover:from-emerald-700 hover:to-emerald-500 disabled:cursor-not-allowed disabled:opacity-50"
+                    >
+                      {enviandoSolicitacao && <Loader2 className="animate-spin" size={18} />}
+                      Solicitar e pagar via Pix
+                    </button>
+                  </div>
+                )}
+              </section>
+            )}
+
+            {planoSelecionado && algumGatewayConfigurado && (
               <section className="rounded-2xl border border-white/10 bg-white/5 p-4 sm:p-6 space-y-4">
                 <h3 className="text-lg font-semibold">Escolha a forma de pagamento</h3>
 

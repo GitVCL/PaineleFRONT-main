@@ -238,7 +238,7 @@ export const SellingButtons = ({
 
   const handleNavigateToProducts = () => {
     // Verificar se o usuário tem permissão para acessar produtos
-    if (user?.tipo === 'PRINCIPAL') {
+    if (user?.tipo === 'USUARIO') {
       navigate('/products');
     } else if (user?.tipo === 'FUNCIONARIO' && user?.permissoes?.includes('produtos')) {
       navigate('/products');

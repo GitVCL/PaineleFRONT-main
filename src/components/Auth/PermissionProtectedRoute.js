@@ -14,15 +14,15 @@ const PermissionProtectedRoute = ({
   fallbackRoute = '/selling' 
 }) => {
   const usuario = getUsuario();
-  const tipoUsuario = usuario?.tipo || 'PRINCIPAL';
+  const tipoUsuario = usuario?.tipo || 'USUARIO';
 
   // Se não há usuário logado, redirecionar para login
   if (!usuario || !usuario.id) {
     return <Navigate to='/login' replace />;
   }
 
-  // Se é usuário PRINCIPAL, sempre permitir acesso
-  if (tipoUsuario === 'PRINCIPAL') {
+  // Se é usuário USUARIO (dono da conta), sempre permitir acesso
+  if (tipoUsuario === 'USUARIO') {
     return children;
   }
 

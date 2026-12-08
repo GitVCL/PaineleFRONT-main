@@ -25,14 +25,14 @@ export const FuncionariosComponent = () => {
 
   // Verificar tipo do usuário atual
   const usuarioAtual = getUsuario();
-  const isPrincipal = usuarioAtual?.tipo === 'PRINCIPAL';
+  const isPrincipal = usuarioAtual?.tipo === 'USUARIO';
   const planoAtual = (usuarioAtual?.assinatura || '').toLowerCase();
-  const planosLimite5 = ['teste', 'premium', 'versao', 'versão'];
-  const planLimit = planosLimite5.includes(planoAtual) ? 5 : 2;
+  // PREMIUM permite até 4 funcionários; PRO não possui a página (limite 0).
+  const planLimit = planoAtual === 'premium' ? 4 : 0;
   const atingiuLimite = funcionarios.length >= planLimit;
 
   useEffect(() => {
-    // Só carregar funcionários se for usuário PRINCIPAL
+    // Só carregar funcionários se for usuário USUARIO
     if (isPrincipal) {
       carregarFuncionarios();
     } else {
@@ -49,9 +49,9 @@ export const FuncionariosComponent = () => {
   }, [showModal, openModal, closeModal]);
 
   const carregarFuncionarios = async () => {
-    // Verificar se é usuário PRINCIPAL antes de fazer a requisição
+    // Verificar se é usuário USUARIO antes de fazer a requisição
     if (!isPrincipal) {
-      addNotification('Acesso negado. Apenas usuários PRINCIPAL podem gerenciar funcionários.', 'error');
+      addNotification('Acesso negado. Apenas o titular da conta pode gerenciar funcionários.', 'error');
       return;
     }
 
@@ -209,7 +209,7 @@ export const FuncionariosComponent = () => {
   return (
     <div className="bg-[#0f0b2e] text-white p-3 sm:p-6 min-h-screen">
       <div className="max-w-7xl mx-auto h-full">
-        {/* Verificar se é usuário PRINCIPAL */}
+        {/* Verificar se é usuário USUARIO */}
         {!isPrincipal ? (
           <div className="bg-slate-800/50 rounded-xl border border-slate-700/50 p-6 flex-1">
             <div className="text-center">
@@ -218,7 +218,7 @@ export const FuncionariosComponent = () => {
                 Acesso Restrito
               </h3>
               <p className="text-sm text-gray-500">
-                Apenas usuários PRINCIPAL podem gerenciar funcionários.
+                Apenas o titular da conta pode gerenciar funcionários.
               </p>
               <p className="text-xs text-gray-600 mt-2">
                 Você está logado como: {usuarioAtual?.tipo || 'Desconhecido'}

@@ -1,6 +1,6 @@
 import { useEffect, useState, useRef } from "react";
 import api from "../../services/api";
-import { useNavigate, useLocation } from "react-router-dom";
+import { Navigate, useNavigate, useLocation } from "react-router-dom";
 import {
   Bell,
   Crown,
@@ -87,7 +87,7 @@ export const DashboardResumo = () => {
       );
 
   // Filtragem de páginas no Home (Modo Light) para FUNCIONÁRIO conforme permissões
-  const tipoUsuario = usuario?.tipo || 'PRINCIPAL';
+  const tipoUsuario = usuario?.tipo || 'USUARIO';
   const permissoesFuncionario = Array.isArray(usuario?.permissoes) ? usuario.permissoes : [];
   const cardMap = {
     despesas: { img: "/despesas.webp", to: "/despesas", alt: "Despesas" },
@@ -96,6 +96,12 @@ export const DashboardResumo = () => {
     relatorios: { img: "/relatorio.webp", to: "/relatorio", alt: "Relatórios" },
   };
   const cardsFuncionarioLight = permissoesFuncionario.map((p) => cardMap[p]).filter(Boolean);
+
+  // O administrador possui um painel administrativo próprio. Ele não deve ver o
+  // dashboard comum (com os cards de Funcionários, Despesas, etc.).
+  if (tipoUsuario === 'ADMIN') {
+    return <Navigate to="/admin" replace />;
+  }
 
   return (
     <section className={`text-white min-h-screen overflow-y-auto ${isLightMode ? 'py-4 md:py-8 px-2 md:px-4' : 'py-8 md:py-12 px-4 md:px-8'}`}>
@@ -139,8 +145,8 @@ export const DashboardResumo = () => {
       </div>
       */}
 
-      {/* Resultados Executivos com Gráficos - Visível no Modo Light e apenas para PRINCIPAL */}
-      {isLightMode && tipoUsuario === 'PRINCIPAL' && (
+      {/* Resultados Executivos com Gráficos - Visível no Modo Light e apenas para USUARIO */}
+      {isLightMode && tipoUsuario === 'USUARIO' && (
         <div ref={resultadosRef} className="mt-6 md:mt-10 max-w-7xl mx-auto px-2 md:px-4">
           <ResultadosCharts />
         </div>

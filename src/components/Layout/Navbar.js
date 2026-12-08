@@ -18,6 +18,7 @@ import {
   Wallet,
   Settings,
   UserPlus,
+  Banknote,
 } from "lucide-react";
 import { getUsuario } from "../../utils/usuario";
 import api from "../../services/api";
@@ -94,7 +95,7 @@ const navCategoriesAdmin = [
     icon: <Home size={20} />,
     isCategory: true,
     items: [
-      { name: "Dashboard", to: "/home", icon: <BarChart3 size={18} /> },
+      { name: "Visão Geral", to: "/admin", icon: <BarChart3 size={18} /> },
     ]
   },
   {
@@ -102,7 +103,9 @@ const navCategoriesAdmin = [
     icon: <Settings size={20} />,
     isCategory: true,
     items: [
-      { name: "Registro de Colaboradores", to: "/registro-colaboradores", icon: <UserPlus size={18} /> },
+      { name: "Colaboradores", to: "/admin/colaboradores", icon: <UserPlus size={18} /> },
+      { name: "Solicitações de Saque", to: "/admin/saques", icon: <Banknote size={18} /> },
+      { name: "Renovações de Assinatura", to: "/admin/renovacoes", icon: <Receipt size={18} /> },
     ]
   },
   {
@@ -118,18 +121,18 @@ const navCategoriesAdmin = [
 const navCategoriesColaborador = [
   {
     name: "CARTEIRA",
-    icon: <User size={20} />,
-    isCategory: true,
-    items: [
-      { name: "Carteira", to: "/colaborador", icon: <User size={18} /> },
-    ]
-  },
-  {
-    name: "FINANCEIRO",
     icon: <Wallet size={20} />,
     isCategory: true,
     items: [
-      { name: "Financeiro", to: "/colaborador/financeiro", icon: <Wallet size={18} /> },
+      { name: "Carteira", to: "/colaborador/carteira", icon: <Wallet size={18} /> },
+    ]
+  },
+  {
+    name: "CLIENTES",
+    icon: <Users size={20} />,
+    isCategory: true,
+    items: [
+      { name: "Clientes", to: "/colaborador/clientes", icon: <UserPlus size={18} /> },
     ]
   },
   {
@@ -215,7 +218,7 @@ const getNavCategoriesForFuncionario = (permissoes) => {
 export const Navbar = () => {
   const { isLightMode, isFuncionario } = useLightMode();
   const usuario = getUsuario();
-  const tipoUsuario = usuario?.tipo || 'PRINCIPAL';
+  const tipoUsuario = usuario?.tipo || 'USUARIO';
   const [planInfo, setPlanInfo] = useState(null);
   const [loading, setLoading] = useState(true);
   const [isLogoutModalOpen, setIsLogoutModalOpen] = useState(false);
@@ -236,6 +239,16 @@ export const Navbar = () => {
   };
 
   const getNavCategories = () => {
+    // Áreas dedicadas têm precedência sobre o modo light: o admin e o
+    // colaborador precisam do próprio menu mesmo quando o modo light está ativo.
+    if (usuario?.tipo === 'ADMIN') {
+      return navCategoriesAdmin;
+    }
+
+    if (usuario?.tipo === 'COLABORADOR') {
+      return navCategoriesColaborador;
+    }
+
     // Se for modo light, usar configuração simplificada (exceto para logout)
     if (isLightMode) {
       return navCategoriesLight;
@@ -245,10 +258,6 @@ export const Navbar = () => {
       return getNavCategoriesForFuncionario(usuario.permissoes);
     }
 
-    if (usuario?.tipo === 'COLABORADOR') {
-      return navCategoriesColaborador;
-    }
-    
     // Padrão para PRINCIPAL (antigo admin)
     return navCategoriesPrincipal;
   };

@@ -16,6 +16,12 @@ const colaboradorService = {
     const { data } = await api.get('/api/colaborador/clientes');
     return Array.isArray(data) ? data : [];
   },
+
+  // Cria uma conta de usuário (cliente) vinculada ao colaborador logado.
+  async criarCliente(payload) {
+    const { data } = await api.post('/api/colaborador/clientes', payload);
+    return data;
+  },
 };
 
 export default colaboradorService;
