@@ -29,10 +29,14 @@ api.interceptors.response.use(
     }
 
     if (error.response?.status === 401) {
+      const url = error.config?.url || '';
+      // A requisição de login retorna 401 quando a senha está errada. Nesse
+      // caso o formulário deve apenas exibir o erro, sem redirecionar.
+      const isLoginRequest = url.includes('/api/auth/login');
       // Verificar se é uma rota administrativa
-      const isAdminRoute = error.config?.url?.includes('/api/admin/');
+      const isAdminRoute = url.includes('/api/admin/');
 
-      if (!isAdminRoute) {
+      if (!isAdminRoute && !isLoginRequest) {
         // Sessão expirada ou inválida para rotas normais
         localStorage.removeItem('usuario');
         window.location.href = '/';
