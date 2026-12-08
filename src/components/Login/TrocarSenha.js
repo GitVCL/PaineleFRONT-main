@@ -38,6 +38,8 @@ export const TrocarSenha = () => {
 
   // Quando a senha é provisória, a tela vira bloqueante (sem "voltar").
   const obrigatoria = usuario.mustChangePassword === true;
+  // Primeiro acesso: a conta ainda não tem senha, então não pedimos a "senha atual".
+  const primeiroAcesso = usuario.senhaDefinida === false;
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -56,7 +58,10 @@ export const TrocarSenha = () => {
 
     setLoading(true);
     try {
-      await api.post('/api/auth/change-password', { senhaAtual, novaSenha });
+      await api.post('/api/auth/change-password', {
+        senhaAtual: primeiroAcesso ? '' : senhaAtual,
+        novaSenha
+      });
 
       // Atualiza o perfil local (mustChangePassword passa a false) antes de
       // seguir: sem isso o gate do PlanProtectedRoute continuaria redirecionando.
@@ -90,7 +95,9 @@ export const TrocarSenha = () => {
             {obrigatoria ? 'Defina sua senha' : 'Trocar senha'}
           </h2>
           <p className="text-gray-300 text-sm">
-            {obrigatoria
+            {primeiroAcesso
+              ? 'Bem-vindo! Defina uma senha para a sua conta para continuar.'
+              : obrigatoria
               ? 'Sua senha atual é provisória. Escolha uma nova senha para continuar.'
               : 'Escolha uma nova senha para a sua conta.'}
           </p>
@@ -102,17 +109,19 @@ export const TrocarSenha = () => {
           </div>
         )}
 
-        <div>
-          <input
-            type={mostrarSenhas ? 'text' : 'password'}
-            placeholder="Senha atual"
-            autoComplete="current-password"
-            className={inputClass}
-            value={senhaAtual}
-            onChange={(e) => setSenhaAtual(e.target.value)}
-            required
-          />
-        </div>
+        {!primeiroAcesso && (
+          <div>
+            <input
+              type={mostrarSenhas ? 'text' : 'password'}
+              placeholder="Senha atual"
+              autoComplete="current-password"
+              className={inputClass}
+              value={senhaAtual}
+              onChange={(e) => setSenhaAtual(e.target.value)}
+              required
+            />
+          </div>
+        )}
 
         <div>
           <input

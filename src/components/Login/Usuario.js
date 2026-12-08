@@ -119,7 +119,6 @@ export const Usuario = () => {
             className="w-full px-4 py-3 rounded-lg bg-[#2a255c] text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-purple-500"
             value={senha}
             onChange={(e) => setSenha(e.target.value)}
-            required
           />
           <button
             type="button"
