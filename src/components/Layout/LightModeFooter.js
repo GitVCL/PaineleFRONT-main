@@ -69,15 +69,35 @@ export const LightModeFooter = () => {
   // Detectar modo light pelo body (PageShell aplica classes/padding com isLightMode). Para simplicidade, usar matchMedia como fallback.
   // Usar isLightMode do contexto LightModeContext
   if (isLightMode) {
+    // Colaborador (revenda): no mobile este footer é a navegação principal, então
+    // precisa exibir Carteira e Clientes — não apenas o botão único do dashboard.
+    if (tipoUsuario === 'COLABORADOR') {
+      const colaboradorLinks = buildFooterLinks();
+      return (
+        <div className="md:hidden lg:hidden fixed bottom-0 left-0 right-0 z-50 bg-[#1e1b4b]/95 backdrop-blur-sm border-t border-white/10 px-4 py-3">
+          <nav className="flex justify-center items-center gap-6 max-w-7xl mx-auto">
+            {colaboradorLinks.map((link, index) => (
+              <button
+                key={index}
+                onClick={() => (link.label === 'Sair' ? handleLogout() : navigate(link.to))}
+                className="flex flex-col items-center text-white hover:text-purple-300 transition-colors duration-200 p-2 rounded-lg hover:bg-white/10"
+              >
+                {link.icon}
+                <span className="text-xs mt-1">{link.label}</span>
+              </button>
+            ))}
+          </nav>
+        </div>
+      );
+    }
+
     // Apenas Dashboard em mobile/tablet quando light mode ativo
     return (
       <div className="md:hidden lg:hidden fixed bottom-0 left-0 right-0 z-50 bg-[#1e1b4b]/95 backdrop-blur-sm border-t border-white/10 px-4 py-3">
         <div className="flex justify-center items-center max-w-7xl mx-auto">
           <button onClick={handleDashboardClick} className="flex items-center gap-2 text-white hover:text-purple-300 transition-colors duration-200 p-3 rounded-lg hover:bg-white/10">
             <Home size={20} />
-            <span className="text-sm font-medium">
-              {tipoUsuario === 'COLABORADOR' ? 'Carteira' : 'Dashboard'}
-            </span>
+            <span className="text-sm font-medium">Dashboard</span>
           </button>
         </div>
       </div>

@@ -39,6 +39,12 @@ export const Assinatura = () => {
   const [solicitacao, setSolicitacao] = useState(null);
   const [enviandoSolicitacao, setEnviandoSolicitacao] = useState(false);
 
+  // Modal de confirmação: pede a confirmação antes de assinar um plano e
+  // também confirma o cancelamento da solicitação (para o usuário refazer caso
+  // tenha escolhido o plano errado).
+  const [modal, setModal] = useState(null); // { tipo: 'assinar', plano } | { tipo: 'cancelar' }
+  const [cancelandoSolicitacao, setCancelandoSolicitacao] = useState(false);
+
   const situacao = status?.situacao || "ATIVA";
   const bloqueada = situacao !== "ATIVA";
 
@@ -84,11 +90,6 @@ export const Assinatura = () => {
     carregarTudo();
   }, []);
 
-  const abrirCheckout = (plano) => {
-    setCheckout(null);
-    setPlanoSelecionado(plano.id);
-  };
-
   const confirmarCheckout = async () => {
     if (!planoSelecionado) return;
     setProcessando(true);
@@ -127,11 +128,12 @@ export const Assinatura = () => {
     toast.success("Código copiado!");
   };
 
-  const solicitarPix = async () => {
-    if (!planoSelecionado) return;
+  const solicitarPix = async (planoId) => {
+    const idPlano = planoId || planoSelecionado;
+    if (!idPlano) return;
     setEnviandoSolicitacao(true);
     try {
-      const res = await api.post("/api/assinaturas/solicitar", { planoId: planoSelecionado });
+      const res = await api.post("/api/assinaturas/solicitar", { planoId: idPlano });
       setSolicitacao(res.data?.renovacao || null);
       // O backend libera uma janela temporária de acesso enquanto o admin
       // confere o Pix. Atualiza a sessão para refletir o novo status.
@@ -150,6 +152,37 @@ export const Assinatura = () => {
     if (!solicitacao?.chavePix) return;
     navigator.clipboard.writeText(solicitacao.chavePix);
     toast.success("Chave Pix copiada!");
+  };
+
+  // Fecha o modal e aplica a ação confirmada.
+  const confirmarModal = () => {
+    if (!modal) return;
+    if (modal.tipo === "assinar") {
+      // Ao confirmar o plano, já envia a solicitação Pix automaticamente,
+      // exibindo o QR Code e a chave abaixo (sem precisar de outro clique).
+      setCheckout(null);
+      setPlanoSelecionado(modal.plano.id);
+      solicitarPix(modal.plano.id);
+      setModal(null);
+    } else {
+      cancelarSolicitacao();
+    }
+  };
+
+  // Cancela a solicitação pendente para o usuário escolher outro plano.
+  const cancelarSolicitacao = async () => {
+    setCancelandoSolicitacao(true);
+    try {
+      await api.post("/api/assinaturas/solicitar/cancelar");
+      setSolicitacao(null);
+      await carregarStatus();
+      toast.success("Solicitação cancelada. Você pode escolher um plano novamente.");
+    } catch (error) {
+      toast.error(error.response?.data?.message || "Não foi possível cancelar a solicitação.");
+    } finally {
+      setCancelandoSolicitacao(false);
+      setModal(null);
+    }
   };
 
   const rotuloSituacao = {
@@ -264,7 +297,7 @@ export const Assinatura = () => {
                       </ul>
                       <button
                         type="button"
-                        onClick={() => abrirCheckout(plano)}
+                        onClick={() => setModal({ tipo: "assinar", plano })}
                         className={`mt-6 w-full rounded-lg px-4 py-3 font-semibold transition ${
                           selecionado
                             ? "bg-purple-500 text-white"
@@ -334,13 +367,24 @@ export const Assinatura = () => {
                         A chave Pix ainda não foi configurada. Fale com o suporte para concluir o pagamento.
                       </p>
                     )}
-                    <button
-                      type="button"
-                      onClick={carregarStatus}
-                      className="inline-flex items-center gap-2 rounded-lg border border-white/10 px-4 py-2 text-sm hover:bg-white/10"
-                    >
-                      <RefreshCw size={16} /> Atualizar status
-                    </button>
+                    <div className="flex flex-wrap gap-3">
+                      <button
+                        type="button"
+                        onClick={carregarStatus}
+                        className="inline-flex items-center gap-2 rounded-lg border border-white/10 px-4 py-2 text-sm hover:bg-white/10"
+                      >
+                        <RefreshCw size={16} /> Atualizar status
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setModal({ tipo: "cancelar" })}
+                        disabled={cancelandoSolicitacao}
+                        className="inline-flex items-center gap-2 rounded-lg border border-red-400/40 px-4 py-2 text-sm text-red-200 hover:bg-red-500/10 disabled:cursor-not-allowed disabled:opacity-50"
+                      >
+                        {cancelandoSolicitacao && <Loader2 className="animate-spin" size={16} />}
+                        Cancelar solicitação
+                      </button>
+                    </div>
                   </div>
                 ) : (
                   <div className="space-y-3">
@@ -352,7 +396,7 @@ export const Assinatura = () => {
                     )}
                     <button
                       type="button"
-                      onClick={solicitarPix}
+                      onClick={() => solicitarPix()}
                       disabled={enviandoSolicitacao}
                       className="inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-emerald-600 to-emerald-400 px-5 py-3 font-semibold text-white transition hover:from-emerald-700 hover:to-emerald-500 disabled:cursor-not-allowed disabled:opacity-50"
                     >
@@ -491,6 +535,60 @@ export const Assinatura = () => {
         </div>
         <Footer />
       </PageShell>
+
+      {modal && (
+        <div className="fixed inset-0 z-[70] flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+          <div className="w-full max-w-md rounded-2xl border border-white/10 bg-[#1f1b4d] p-6 shadow-2xl">
+            <h3 className="flex items-center gap-2 text-lg font-semibold">
+              {modal.tipo === "cancelar" ? (
+                <>
+                  <AlertTriangle className="text-red-300" /> Cancelar solicitação
+                </>
+              ) : (
+                <>
+                  <Crown className="text-purple-300" /> Confirmar assinatura
+                </>
+              )}
+            </h3>
+            <p className="mt-3 text-sm text-gray-200">
+              {modal.tipo === "cancelar" ? (
+                <>Tem certeza que deseja cancelar a solicitação pendente? Você poderá escolher um novo plano em seguida.</>
+              ) : (
+                <>
+                  Você tem certeza que deseja assinar o plano{" "}
+                  <span className="font-semibold text-purple-200">{modal.plano?.nome}</span> por{" "}
+                  <span className="font-semibold text-purple-200">
+                    {formatarPreco(modal.plano?.preco)}/mês
+                  </span>
+                  ?
+                </>
+              )}
+            </p>
+            <div className="mt-6 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
+              <button
+                type="button"
+                onClick={() => setModal(null)}
+                className="rounded-lg border border-white/10 px-4 py-2 text-sm text-gray-200 hover:bg-white/10"
+              >
+                Voltar
+              </button>
+              <button
+                type="button"
+                onClick={confirmarModal}
+                disabled={cancelandoSolicitacao}
+                className={`inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold text-white transition disabled:cursor-not-allowed disabled:opacity-50 ${
+                  modal.tipo === "cancelar"
+                    ? "bg-red-600 hover:bg-red-500"
+                    : "bg-gradient-to-r from-purple-600 to-purple-400 hover:from-purple-700 hover:to-purple-500"
+                }`}
+              >
+                {cancelandoSolicitacao && <Loader2 className="animate-spin" size={16} />}
+                {modal.tipo === "cancelar" ? "Sim, cancelar" : "Sim, assinar"}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </>
   );
 };

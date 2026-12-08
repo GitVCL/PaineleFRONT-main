@@ -34,6 +34,18 @@ const GuiaPaginasSistema = ({ guiaRef, tipoUsuario, cardsFuncionarioLight = [], 
         <div className="space-y-4">
           {/* Header 'FUNCIONALIDADES' removido conforme solicitação */}
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 md:gap-6">
+              {/* Assinatura (primeiro card): permite ao usuário gerenciar/trocar
+                  o plano, ex. upgrade de PRO para PREMIUM. */}
+              <div 
+                onClick={() => navigate('/assinatura')}
+                className="group cursor-pointer transition-all duration-300 hover:scale-105">
+                <img 
+                  src="/assinatura.webp" 
+                  alt="Assinatura" 
+                  className="w-full h-auto rounded-lg md:rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300"
+                />
+              </div>
+
               {/* Funcionários */}
               <div 
                 onClick={() => navigate('/funcionarios')}
