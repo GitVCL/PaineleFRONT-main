@@ -29,11 +29,11 @@ export const BotaoBaixarApp = ({ className = '' }) => {
   };
 
   return (
-    <div className={`relative inline-flex ${className}`}>
+    <div className={`relative flex w-full sm:w-auto ${className}`}>
       <button
         type="button"
         onClick={handleClick}
-        className="inline-flex items-center justify-center gap-2 px-8 py-4 text-lg font-bold text-white bg-white/10 border border-white/10 rounded-xl hover:bg-white/20 transition-all backdrop-blur-sm"
+        className="inline-flex w-full sm:w-auto items-center justify-center gap-2 px-6 py-3 text-base font-bold text-white bg-white/10 border border-white/10 rounded-xl hover:bg-white/20 transition-all backdrop-blur-sm sm:px-8 sm:py-4 sm:text-lg"
       >
         <Download className="w-5 h-5" />
         Baixar App

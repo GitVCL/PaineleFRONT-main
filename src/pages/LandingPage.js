@@ -43,7 +43,7 @@ export const LandingPage = () => {
       </nav>
 
       {/* Hero Section */}
-      <div className="relative overflow-hidden bg-slate-950 pt-16 pb-32">
+      <div className="relative overflow-hidden bg-slate-950 pt-10 pb-16 sm:pt-16 sm:pb-32">
         {/* Background decorative elements */}
         <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
           <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[500px] bg-purple-900/20 rounded-full blur-[100px] -translate-y-1/2"></div>
@@ -60,24 +60,24 @@ export const LandingPage = () => {
               </span>
               Plataforma completa de gestão para o seu negócio
             </div>
-            <h1 className="text-5xl md:text-6xl font-extrabold tracking-tight text-white mb-6">
+            <h1 className="text-3xl sm:text-4xl md:text-6xl font-extrabold tracking-tight text-white mb-4 sm:mb-6">
               Gestão completa para o seu negócio, <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-600">em um só lugar.</span>
             </h1>
-            <p className="text-xl text-gray-400 mb-8 leading-relaxed">
+            <p className="text-base sm:text-lg md:text-xl text-gray-400 mb-6 sm:mb-8 leading-relaxed">
               O Painele é uma ferramenta poderosa para empreendedores.
               Controle vendas, estoque, despesas e equipe em um só lugar.
             </p>
-            <div className="flex flex-col sm:flex-row justify-center gap-4">
+            <div className="flex flex-col sm:flex-row justify-center gap-3 sm:gap-4">
               <Link 
                 to="/login" 
-                className="inline-flex items-center justify-center px-8 py-4 text-lg font-bold text-white bg-purple-600 rounded-xl hover:bg-purple-700 transition-all transform hover:scale-105 shadow-xl shadow-purple-600/20"
+                className="inline-flex items-center justify-center px-6 py-3 text-base font-bold text-white bg-purple-600 rounded-xl hover:bg-purple-700 transition-all transform hover:scale-105 shadow-xl shadow-purple-600/20 sm:px-8 sm:py-4 sm:text-lg"
               >
                 Entrar
                 <ArrowRight className="ml-2 w-5 h-5" />
               </Link>
               <a 
                 href="#recursos" 
-                className="inline-flex items-center justify-center px-8 py-4 text-lg font-bold text-white bg-white/10 border border-white/10 rounded-xl hover:bg-white/20 transition-all backdrop-blur-sm"
+                className="inline-flex items-center justify-center px-6 py-3 text-base font-bold text-white bg-white/10 border border-white/10 rounded-xl hover:bg-white/20 transition-all backdrop-blur-sm sm:px-8 sm:py-4 sm:text-lg"
               >
                 Ver Recursos
               </a>
@@ -85,7 +85,7 @@ export const LandingPage = () => {
             </div>
           </div>
           
-          <div className="mt-16 relative mx-auto max-w-5xl">
+          <div className="mt-8 sm:mt-16 relative mx-auto max-w-5xl">
             <div className="relative rounded-2xl overflow-hidden shadow-2xl shadow-purple-900/20 border border-white/10 bg-slate-900">
                <img src="/imagemdosistema.jpeg" alt="Dashboard Preview" className="w-full opacity-90 hover:opacity-100 transition-opacity" />
             </div>
@@ -94,10 +94,10 @@ export const LandingPage = () => {
       </div>
 
       {/* About Section */}
-      <div id="sobre" className="py-20 bg-slate-900 border-y border-white/5">
+      <div id="sobre" className="py-12 sm:py-20 bg-slate-900 border-y border-white/5">
         <div className="max-w-4xl mx-auto px-4 text-center">
-          <h2 className="text-3xl font-bold mb-6 text-white">Sobre o Painele</h2>
-          <p className="text-lg text-gray-400 leading-relaxed">
+          <h2 className="text-2xl sm:text-3xl font-bold mb-4 sm:mb-6 text-white">Sobre o Painele</h2>
+          <p className="text-base sm:text-lg text-gray-400 leading-relaxed">
             O Painele é um sistema de gestão empresarial desenvolvido para simplificar o dia a dia
             de pequenos e médios negócios. Reúne, em uma única plataforma, ponto de venda,
             controle de estoque, despesas, relatórios e gestão de equipe — com planos que se
@@ -107,21 +107,21 @@ export const LandingPage = () => {
       </div>
 
       {/* Features Grid */}
-      <div id="recursos" className="py-24 bg-slate-950">
+      <div id="recursos" className="py-14 sm:py-24 bg-slate-950">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-white mb-4">Tudo que você precisa</h2>
-            <p className="text-xl text-gray-400">Um conjunto completo de ferramentas para gerenciar sua empresa</p>
+          <div className="text-center mb-10 sm:mb-16">
+            <h2 className="text-3xl sm:text-4xl font-bold text-white mb-3 sm:mb-4">Tudo que você precisa</h2>
+            <p className="text-base sm:text-xl text-gray-400">Um conjunto completo de ferramentas para gerenciar sua empresa</p>
           </div>
 
-          <div className="space-y-24">
+          <div className="space-y-12 sm:space-y-24">
             {/* Feature 1: Vendas */}
-            <div className="flex flex-col lg:flex-row items-center gap-12">
+            <div className="flex flex-col lg:flex-row items-center gap-8 sm:gap-12">
               <div className="flex-1 space-y-6">
                 <div className="w-12 h-12 bg-green-500/20 rounded-xl flex items-center justify-center border border-green-500/20">
                   <ShoppingBag className="w-6 h-6 text-green-400" />
                 </div>
-                <h3 className="text-3xl font-bold text-white">Ponto de Venda (PDV)</h3>
+                <h3 className="text-2xl sm:text-3xl font-bold text-white">Ponto de Venda (PDV)</h3>
                 <p className="text-lg text-gray-400">
                   Realize vendas de forma rápida e intuitiva. O sistema calcula troco, baixa estoque automaticamente e gera comprovantes. Ideal para balcão e atendimento rápido.
                 </p>
@@ -137,17 +137,17 @@ export const LandingPage = () => {
                 </ul>
               </div>
               <div className="flex-1">
-                <img src="/vendas.webp" alt="Tela de Vendas" className="rounded-2xl shadow-xl shadow-black/50 border border-white/10 transform hover:scale-105 transition-transform duration-500" />
+                <img src="/vendas.webp" alt="Tela de Vendas" className="w-1/2 max-w-sm mx-auto lg:w-full lg:max-w-none rounded-2xl shadow-xl shadow-black/50 border border-white/10 transform hover:scale-105 transition-transform duration-500" />
               </div>
             </div>
 
             {/* Feature 2: Produtos */}
-            <div className="flex flex-col lg:flex-row-reverse items-center gap-12">
+            <div className="flex flex-col lg:flex-row-reverse items-center gap-8 sm:gap-12">
               <div className="flex-1 space-y-6">
                 <div className="w-12 h-12 bg-blue-500/20 rounded-xl flex items-center justify-center border border-blue-500/20">
                   <Package className="w-6 h-6 text-blue-400" />
                 </div>
-                <h3 className="text-3xl font-bold text-white">Gestão de Produtos</h3>
+                <h3 className="text-2xl sm:text-3xl font-bold text-white">Gestão de Produtos</h3>
                 <p className="text-lg text-gray-400">
                   Cadastre seus produtos com fotos, categorias, preços e controle de estoque. Receba alertas quando itens estiverem acabando.
                 </p>
@@ -163,55 +163,55 @@ export const LandingPage = () => {
                 </ul>
               </div>
               <div className="flex-1">
-                <img src="/produtos.webp" alt="Gestão de Produtos" className="rounded-2xl shadow-xl shadow-black/50 border border-white/10 transform hover:scale-105 transition-transform duration-500" />
+                <img src="/produtos.webp" alt="Gestão de Produtos" className="w-1/2 max-w-sm mx-auto lg:w-full lg:max-w-none rounded-2xl shadow-xl shadow-black/50 border border-white/10 transform hover:scale-105 transition-transform duration-500" />
               </div>
             </div>
 
             {/* Feature 3: Relatórios */}
-            <div className="flex flex-col lg:flex-row items-center gap-12">
+            <div className="flex flex-col lg:flex-row items-center gap-8 sm:gap-12">
               <div className="flex-1 space-y-6">
                 <div className="w-12 h-12 bg-purple-500/20 rounded-xl flex items-center justify-center border border-purple-500/20">
                   <BarChart3 className="w-6 h-6 text-purple-400" />
                 </div>
-                <h3 className="text-3xl font-bold text-white">Relatórios Detalhados</h3>
+                <h3 className="text-2xl sm:text-3xl font-bold text-white">Relatórios Detalhados</h3>
                 <p className="text-lg text-gray-400">
                   Acompanhe o desempenho do seu negócio com gráficos claros. Saiba quais são os produtos mais vendidos, o faturamento diário, semanal e mensal.
                 </p>
               </div>
               <div className="flex-1">
-                <img src="/relatorio.webp" alt="Relatórios" className="rounded-2xl shadow-xl shadow-black/50 border border-white/10 transform hover:scale-105 transition-transform duration-500" />
+                <img src="/relatorio.webp" alt="Relatórios" className="w-1/2 max-w-sm mx-auto lg:w-full lg:max-w-none rounded-2xl shadow-xl shadow-black/50 border border-white/10 transform hover:scale-105 transition-transform duration-500" />
               </div>
             </div>
 
             {/* Feature 4: Despesas e Financeiro */}
-            <div className="flex flex-col lg:flex-row-reverse items-center gap-12">
+            <div className="flex flex-col lg:flex-row-reverse items-center gap-8 sm:gap-12">
               <div className="flex-1 space-y-6">
                 <div className="w-12 h-12 bg-red-500/20 rounded-xl flex items-center justify-center border border-red-500/20">
                   <DollarSign className="w-6 h-6 text-red-400" />
                 </div>
-                <h3 className="text-3xl font-bold text-white">Controle de Despesas</h3>
+                <h3 className="text-2xl sm:text-3xl font-bold text-white">Controle de Despesas</h3>
                 <p className="text-lg text-gray-400">
                   Não perca o controle das contas. Registre todas as saídas, categorizando despesas para entender para onde seu dinheiro está indo.
                 </p>
               </div>
               <div className="flex-1">
-                <img src="/despesas.webp" alt="Controle de Despesas" className="rounded-2xl shadow-xl shadow-black/50 border border-white/10 transform hover:scale-105 transition-transform duration-500" />
+                <img src="/despesas.webp" alt="Controle de Despesas" className="w-1/2 max-w-sm mx-auto lg:w-full lg:max-w-none rounded-2xl shadow-xl shadow-black/50 border border-white/10 transform hover:scale-105 transition-transform duration-500" />
               </div>
             </div>
 
              {/* Feature 5: Funcionários */}
-             <div className="flex flex-col lg:flex-row items-center gap-12">
+             <div className="flex flex-col lg:flex-row items-center gap-8 sm:gap-12">
               <div className="flex-1 space-y-6">
                 <div className="w-12 h-12 bg-orange-500/20 rounded-xl flex items-center justify-center border border-orange-500/20">
                   <Users className="w-6 h-6 text-orange-400" />
                 </div>
-                <h3 className="text-3xl font-bold text-white">Gestão de Equipe</h3>
+                <h3 className="text-2xl sm:text-3xl font-bold text-white">Gestão de Equipe</h3>
                 <p className="text-lg text-gray-400">
                   Adicione colaboradores, defina permissões de acesso e acompanhe as vendas por vendedor. Segurança e organização para crescer sua equipe.
                 </p>
               </div>
               <div className="flex-1">
-                <img src="/funcionarios.webp" alt="Gestão de Funcionários" className="rounded-2xl shadow-xl shadow-black/50 border border-white/10 transform hover:scale-105 transition-transform duration-500" />
+                <img src="/funcionarios.webp" alt="Gestão de Funcionários" className="w-1/2 max-w-sm mx-auto lg:w-full lg:max-w-none rounded-2xl shadow-xl shadow-black/50 border border-white/10 transform hover:scale-105 transition-transform duration-500" />
               </div>
             </div>
 
@@ -220,15 +220,15 @@ export const LandingPage = () => {
       </div>
 
       {/* CTA Section */}
-      <div className="bg-purple-900 py-20 relative overflow-hidden">
+      <div className="bg-purple-900 py-12 sm:py-20 relative overflow-hidden">
         <div className="max-w-4xl mx-auto px-4 text-center text-white relative z-10">
-          <h2 className="text-4xl font-bold mb-6">Pronto para organizar seu negócio?</h2>
-          <p className="text-xl text-purple-100 mb-8">
+          <h2 className="text-2xl sm:text-4xl font-bold mb-4 sm:mb-6">Pronto para organizar seu negócio?</h2>
+          <p className="text-base sm:text-xl text-purple-100 mb-6 sm:mb-8">
             Junte-se aos negócios que já usam o Painele para crescer.
           </p>
           <Link 
             to="/login" 
-            className="inline-flex items-center justify-center px-8 py-4 text-lg font-bold text-purple-900 bg-white rounded-xl hover:bg-gray-100 transition-all shadow-lg"
+            className="inline-flex items-center justify-center px-6 py-3 sm:px-8 sm:py-4 text-base sm:text-lg font-bold text-purple-900 bg-white rounded-xl hover:bg-gray-100 transition-all shadow-lg"
           >
             Entrar
             <ArrowRight className="ml-2 w-5 h-5" />
@@ -237,7 +237,7 @@ export const LandingPage = () => {
       </div>
 
       {/* Footer */}
-      <footer className="bg-black text-gray-400 py-12 border-t border-white/10">
+      <footer className="bg-black text-gray-400 py-10 sm:py-12 border-t border-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
             <div className="col-span-1 md:col-span-2">
@@ -266,7 +266,7 @@ export const LandingPage = () => {
               </ul>
             </div>
           </div>
-          <div className="border-t border-white/10 mt-12 pt-8 text-center text-sm text-gray-600">
+          <div className="border-t border-white/10 mt-8 sm:mt-12 pt-6 sm:pt-8 text-center text-sm text-gray-600">
             <p>&copy; {new Date().getFullYear()} Painele. Todos os direitos reservados.</p>
             <p className="mt-2 font-medium text-purple-400">Made by vasconcelosdev</p>
           </div>
