@@ -1,6 +1,6 @@
 {
-  "name": "Painelé - Sistema de Gestão",
-  "short_name": "Painelé",
+  "name": "Painele",
+  "short_name": "Painele",
   "description": "Sistema completo para gerenciar suas vendas de forma inteligente e responsiva",
   "start_url": "/",
   "display": "standalone",
@@ -12,20 +12,22 @@
   "categories": ["business", "productivity", "finance"],
   "icons": [
     {
-      "src": "/painele.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
-    },
-    {
-      "src": "/painele.svg",
+      "src": "/painele-icon-192.png",
       "sizes": "192x192",
-      "type": "image/svg+xml"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
-      "src": "/painele.svg",
+      "src": "/painele-icon-512.png",
       "sizes": "512x512",
-      "type": "image/svg+xml"
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/painele-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ],
   "screenshots": [
