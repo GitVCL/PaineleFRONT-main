@@ -333,7 +333,7 @@ export const Assinatura = () => {
                         Escaneie o QR Code abaixo para pagar via Pix:
                       </p>
                       <img
-                        src="/qrcodeassinatura.jpg"
+                        src="/qrcodeassinatura1.png"
                         alt="QR Code Pix para pagamento da assinatura"
                         className="h-52 w-52 rounded-lg bg-white object-contain p-2"
                       />
