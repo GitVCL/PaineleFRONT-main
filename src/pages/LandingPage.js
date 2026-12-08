@@ -11,6 +11,7 @@ import {
   Monitor,
   ShieldCheck
 } from 'lucide-react';
+import { BotaoBaixarApp } from '../components/PWA/BotaoBaixarApp';
 
 export const LandingPage = () => {
   return (
@@ -80,6 +81,7 @@ export const LandingPage = () => {
               >
                 Ver Recursos
               </a>
+              <BotaoBaixarApp />
             </div>
           </div>
           
