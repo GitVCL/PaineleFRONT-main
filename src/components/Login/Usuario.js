@@ -31,7 +31,13 @@ export const Usuario = () => {
 
         // Senha provisória: manda direto para a tela de troca de senha
         // (padrão DVON). O backend só libera as rotas de negócio depois da troca.
-        if (dadosUsuario.mustChangePassword) {
+        // Admin e colaborador não são presos neste fluxo (evita loop de troca):
+        // a senha pode ser alterada depois, dentro do sistema.
+        const exigeTrocaSenha =
+          dadosUsuario.mustChangePassword &&
+          dadosUsuario.tipo !== 'ADMIN' &&
+          dadosUsuario.tipo !== 'COLABORADOR';
+        if (exigeTrocaSenha) {
           navigate('/trocarsenha');
           return;
         }

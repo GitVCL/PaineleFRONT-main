@@ -82,7 +82,13 @@ const PlanProtectedRoute = ({
   // Senha provisória (padrão DVON): prende a navegação na tela de troca de
   // senha. O backend aplica o mesmo gate (403 password_change_required) em toda
   // rota de negócio, então redirecionar aqui evita telas que só dariam erro.
-  if (usuario.mustChangePassword && location.pathname !== '/trocarsenha') {
+  // Admin e colaborador ficam de fora: trocam a senha quando quiserem, sem
+  // risco de ficarem presos neste fluxo (loop).
+  const exigeTrocaSenha =
+    usuario.mustChangePassword &&
+    usuario.tipo !== 'ADMIN' &&
+    usuario.tipo !== 'COLABORADOR';
+  if (exigeTrocaSenha && location.pathname !== '/trocarsenha') {
     return <Navigate to='/trocarsenha' replace />;
   }
 
