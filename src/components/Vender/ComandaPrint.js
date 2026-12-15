@@ -32,13 +32,24 @@ const ComandaPrint = ({ venda, tipo = 'comanda' }) => {
     });
   };
 
+  // Escapa texto vindo de dados (nome de produto, identificador da comanda)
+  // antes de injetar no HTML da janela de impressão — evita XSS.
+  const escapeHtml = (valor) =>
+    String(valor ?? '').replace(/[&<>"']/g, (c) => ({
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;',
+      "'": '&#39;'
+    }[c]));
+
   const imprimirComanda = () => {
     const conteudoImpressao = `
       <!DOCTYPE html>
       <html>
       <head>
         <meta charset="UTF-8">
-        <title>${tipo === 'comanda' ? 'Comanda' : 'Conta'} - ${venda.identificador || venda.id.slice(0, 8).toUpperCase()}</title>
+        <title>${tipo === 'comanda' ? 'Comanda' : 'Conta'} - ${escapeHtml(venda.identificador || venda.id.slice(0, 8).toUpperCase())}</title>
         <style>
           @page {
             size: 80mm auto;
@@ -169,7 +180,7 @@ const ComandaPrint = ({ venda, tipo = 'comanda' }) => {
           <div class="info-comanda">
             <div class="info-linha">
               <span><strong>Número:</strong></span>
-              <span>${venda.identificador || venda.id.slice(0, 8).toUpperCase()}</span>
+              <span>${escapeHtml(venda.identificador || venda.id.slice(0, 8).toUpperCase())}</span>
             </div>
             <div class="info-linha">
               <span><strong>Data:</strong></span>
@@ -187,7 +198,7 @@ const ComandaPrint = ({ venda, tipo = 'comanda' }) => {
               .filter(item => item.nome !== 'Taxa de Serviço')
               .map(item => `
               <div class="item">
-                <div class="item-nome">${item.nome}</div>
+                <div class="item-nome">${escapeHtml(item.nome)}</div>
                 <div class="item-detalhes">
                   <span>Qtd: ${item.quantidade}</span>
                   <span>Unit: R$ ${(item.preco || 0).toFixed(2)}</span>
