@@ -149,7 +149,7 @@ export const LightModeHeader = () => {
             {isModalOpen && (
               <div 
                 ref={modalRef}
-                className="absolute left-0 top-12 w-80 bg-[#1e1b4b] border border-white/20 rounded-xl shadow-2xl z-50 max-h-96 overflow-hidden"
+                className="absolute left-0 top-12 w-80 bg-[#1e1b4b] border border-white/20 rounded-xl shadow-2xl z-[100] max-h-[calc(100dvh-12rem)] overflow-hidden"
               >
                 {/* Header do Modal */}
                 <div className="flex items-center justify-between p-4 border-b border-white/20">

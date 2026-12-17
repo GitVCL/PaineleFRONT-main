@@ -537,8 +537,8 @@ export const Assinatura = () => {
       </PageShell>
 
       {modal && (
-        <div className="fixed inset-0 z-[70] flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
-          <div className="w-full max-w-md rounded-2xl border border-white/10 bg-[#1f1b4d] p-6 shadow-2xl">
+        <div className="fixed inset-0 z-[100] flex items-start sm:items-center justify-center overflow-y-auto bg-black/60 backdrop-blur-sm p-4 pb-24 sm:pb-6">
+          <div className="w-full max-w-md rounded-2xl border border-white/10 bg-[#1f1b4d] p-6 shadow-2xl max-h-[calc(100dvh-8rem)] overflow-y-auto">
             <h3 className="flex items-center gap-2 text-lg font-semibold">
               {modal.tipo === "cancelar" ? (
                 <>

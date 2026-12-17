@@ -327,8 +327,8 @@ const SetorFinanceiro = () => {
 
       {/* Modal */}
       {isModalOpen && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
-          <div className="bg-white rounded-lg shadow-xl w-full max-w-md p-6 relative">
+        <div className="fixed inset-0 bg-black bg-opacity-50 z-[100] flex items-start sm:items-center justify-center overflow-y-auto p-4 pb-24 sm:pb-6">
+          <div className="bg-white rounded-lg shadow-xl w-full max-w-md p-6 relative max-h-[calc(100dvh-8rem)] overflow-y-auto">
             <button
               className="absolute top-3 right-3 text-gray-500 hover:text-red-500"
               onClick={() => setIsModalOpen(false)}

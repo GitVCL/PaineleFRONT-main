@@ -431,8 +431,8 @@ export const SellingButtons = ({
       </div>
 
       {isModalOpen && (
-        <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-2 sm:p-4">
-          <div className="bg-white rounded-2xl shadow-2xl w-full max-w-xs sm:max-w-md p-4 sm:p-8 relative border border-gray-100 animate-in fade-in-0 zoom-in-95 duration-300 hover:bg-opacity-90 transition-all max-h-[90vh] overflow-y-auto scrollbar-thin">
+        <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-[100] flex items-start sm:items-center justify-center overflow-y-auto p-2 sm:p-4 pb-24 sm:pb-6">
+          <div className="bg-white rounded-2xl shadow-2xl w-full max-w-xs sm:max-w-md p-4 sm:p-8 relative border border-gray-100 animate-in fade-in-0 zoom-in-95 duration-300 hover:bg-opacity-90 transition-all max-h-[calc(100dvh-8rem)] overflow-y-auto scrollbar-thin">
             <button
               className="absolute top-2 right-2 sm:top-4 sm:right-4 w-6 h-6 sm:w-8 sm:h-8 flex items-center justify-center rounded-full bg-gray-100 hover:bg-red-100 text-gray-500 hover:text-red-500 transition-all duration-200"
               onClick={() => setIsModalOpen(false)}
@@ -713,8 +713,8 @@ export const SellingButtons = ({
 
       {/* Modal do Scanner de Código de Barras */}
       {showBarcodeScanner && (
-        <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl shadow-2xl w-full max-w-md h-[80vh] flex flex-col overflow-hidden">
+        <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-[100] flex items-start sm:items-center justify-center overflow-y-auto p-4 pb-24 sm:pb-6">
+          <div className="bg-white rounded-2xl shadow-2xl w-full max-w-md h-[calc(100dvh-8rem)] flex flex-col overflow-hidden">
             {/* Header fixo */}
             <div className="p-6 border-b border-gray-200 flex-shrink-0">
               <div className="flex items-center justify-between">

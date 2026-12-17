@@ -570,8 +570,8 @@ export const ProductsButtons = () => {
 
       {/* Modal do Scanner de Código de Barras */}
       {showBarcodeScanner && (
-        <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl shadow-2xl w-full max-w-md max-h-[90vh] overflow-hidden">
+        <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-[100] flex items-start sm:items-center justify-center overflow-y-auto p-4 pb-24 sm:pb-6">
+          <div className="bg-white rounded-2xl shadow-2xl w-full max-w-md max-h-[calc(100dvh-8rem)] overflow-hidden">
             <div className="p-6 border-b border-gray-200">
               <div className="flex items-center justify-between">
                 <h3 className="text-xl font-bold text-gray-800 flex items-center gap-2">
@@ -749,8 +749,8 @@ export const ProductsButtons = () => {
 
       {/* Modal Otimizado para Mobile */}
       {showForm && (
-        <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-2 sm:p-4">
-          <div className="bg-gradient-to-br from-white/95 to-white/90 backdrop-blur-xl rounded-2xl sm:rounded-3xl shadow-2xl w-full max-w-sm sm:max-w-md max-h-[95vh] overflow-y-auto p-4 sm:p-6 relative text-gray-800 border border-white/20">
+        <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-[100] flex items-start sm:items-center justify-center overflow-y-auto p-2 sm:p-4 pb-24 sm:pb-6">
+          <div className="bg-gradient-to-br from-white/95 to-white/90 backdrop-blur-xl rounded-2xl sm:rounded-3xl shadow-2xl w-full max-w-sm sm:max-w-md max-h-[calc(100dvh-8rem)] overflow-y-auto p-4 sm:p-6 relative text-gray-800 border border-white/20">
             <button
               className="absolute top-2 right-2 sm:top-4 sm:right-4 w-8 h-8 sm:w-10 sm:h-10 bg-red-500/10 hover:bg-red-500/20 rounded-full flex items-center justify-center text-red-500 hover:text-red-600 transition-all duration-300 hover:scale-110"
               onClick={() => setShowForm(false)}

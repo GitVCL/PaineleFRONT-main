@@ -385,8 +385,8 @@ const UsuariosComponent = () => {
 
       {/* Modal de Criar/Editar Usuário */}
       {showModal && (
-        <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center p-3 z-50">
-          <div className="bg-slate-800 rounded-xl border border-slate-700 w-full max-w-md max-h-[90vh] overflow-y-auto">
+        <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-start sm:items-center justify-center overflow-y-auto p-3 pb-24 sm:pb-6 z-[100]">
+          <div className="bg-slate-800 rounded-xl border border-slate-700 w-full max-w-md max-h-[calc(100dvh-8rem)] overflow-y-auto">
             <div className="p-4">
               <div className="flex items-center justify-between mb-4">
                 <h2 className="text-lg font-bold text-white">
